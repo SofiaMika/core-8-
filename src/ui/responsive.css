@@ -1,0 +1,188 @@
+/* Tablet: two voice columns and a wide strip for the one-fader ambience. */
+@media (max-width: 970px) {
+  #root { padding: 12px 0; }
+  main { width: min(96vw, calc(100vw - 20px)); }
+  .instrument { --gap: 10px; --radius: 10px; --u: 8px; --stroke: 2.5px; }
+  .transport { height: 76px; grid-template-columns: 1fr 1fr 1.19fr; gap: var(--gap); }
+  .transport-buttons .play { width: 118px; }
+  .transport-buttons .pause { width: 140px; }
+  .transport-buttons { gap: 1cqw; }
+  .utility { padding: 0; gap: 1.5cqw; }
+  .utility .key { width: 14cqw; font-size: 2.48cqw; height: 44px; }
+  .brand h1 { font-size: 3.36cqw; }
+  .brand.active h1 { font-size: 3.2cqw; }
+  .clock { font-size: 1.36cqw; width: 90%; }
+  .upper, .lower { gap: var(--gap); height: auto; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .layer {
+    --type: 2.32cqw;
+    --track: 10px;
+    --title: 2.56cqw;
+    --select: 14.8cqw;
+    --knob: 5.55cqw;
+    --pad: 1.7cqw;
+    --end: 1cqw;
+    --offset: 1.6cqw;
+    grid-template-rows: 41% 1fr;
+    border-width: var(--stroke);
+    border-radius: var(--radius);
+    height: clamp(140px,19cqw,178px);
+  }
+  .layer .layer-header { padding-left: var(--pad); }
+  .wave { padding-inline: .52cqw; font-size: 2.4cqw; height: 5.1cqw; }
+  .row-line, .col-line, .fx-line { height: 2px; }
+  .col-line { width: 128px; }
+  .lower .volume { padding-top: 0; }
+  .volume-title { font-size: 2.5cqw; }
+  .auto-indicator { font-size: 1.45cqw; }
+  .drums .volume-title, .space .volume-title { padding: 0; }
+  .drums { --division: 75%; }
+  .rail { height: 32px; }
+  .knob, .lower .knob { font-size: 1.88cqw; letter-spacing: .035em; gap: 6px; }
+  .space { grid-column: 1/-1; grid-template-columns: 34% 1fr; grid-template-rows: 1fr; height: 77px; }
+  .space .layer-header { justify-content: flex-start; }
+  .space .row-line { width: 75px; left: 100%; top: 0; transform-origin: 0 0; transform: rotate(90deg); }
+  .space .volume { display: flex; flex-direction: row-reverse; align-items: center; gap: 2cqw; }
+  .space .range { flex: 1; }
+  .footer { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0; margin: 0; height: auto; }
+  .effects { display: contents; font-size: clamp(14px,2.1cqw,18px); --type: 2.58cqw; --track: 9px; }
+  .effects > * { background: var(--panel); border: var(--stroke) solid var(--purple); }
+  .filter { padding: 0 2cqw; border-radius: var(--radius) 0 0 var(--radius); border-right: 0; }
+  .filter h2 { font-size: 2.62cqw; margin-bottom: 8px; }
+  .fx-sliders {
+    grid-column: 2/-1;
+    padding: 11px 1.5cqw 11px 2cqw;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    border-left: 0;
+  }
+  .fx-item { grid-template-columns: 34% 1fr; }
+  .fx-item .range { gap: 1cqw; }
+  .fx-line { width: 94px; }
+  .octave-wrap, .presets, .automation { margin-top: var(--gap); height: 171px; }
+  .octave-wrap { border-radius: var(--radius) 0 0 var(--radius); border-right: 0; }
+  .octave-wrap .fx-line { display: none; }
+  .presets { border-left: 0; border-radius: 0 var(--radius) var(--radius) 0; }
+  .presets .fx-line { width: 139px; }
+  .octaver, .presets, .automation { padding: 10px 0 11px; justify-content: space-between; }
+  .effects :is(.octaver,.presets) h2, .automation h2 { font-size: 20px; margin-bottom: 8px; }
+  .automation h2 { font-size: 21px; }
+  .presets .key, .automation .key { font-size: 20px; }
+  .presets .key { height: 36px; width: 78%; }
+  .automation { margin-left: var(--gap); }
+  .switches, .random { width: 83%; height: 44px; }
+  .switches { margin-block: auto 10px; }
+  .parts-menu .opener { width: 7.65cqw; font-size: 18px; }
+  .parts-menu .chevron { width: 12px; margin-left: 5px; }
+  .octave-keys { margin-right: 20px; }
+  .octave-keys > .key { width: 54px; height: 54px; }
+  .octave-keys > .key .chevron { width: 20px; }
+  .octave-menu { left: calc(100% + 6px); }
+  .octave-menu .opener { font-size: 17px; width: 40px; gap: 6px; padding: 12px 0; }
+  .octave-menu .chevron { width: 12px; }
+  .octave-menu .popover { right: auto; left: -64px; }
+  .popup .popover { max-width: 86vw; font-size: 14px; }
+  .menu-row { min-height: 2.85em; }
+}
+
+/* Small screens: retain a reachable transport while scrolling. */
+@media (max-width: 670px) {
+  #root { padding-top: 0; }
+  main { width: min(calc(100vw - 18px), 526px); }
+  .instrument { --gap: 8px; --stroke: 2px; --radius: 8px; }
+  .transport {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--void);
+    padding: 8px 0 6px;
+    margin-bottom: -6px;
+    height: auto;
+    grid-template-columns: 40% 1fr;
+    grid-template-rows: 44px 57px;
+    gap: 7px;
+  }
+  .brand { grid-row: 1; grid-column: 1/-1; flex-direction: row; }
+  .brand.active { justify-content: space-between; padding: 0 3cqw; }
+  .brand h1 { font-size: 25px; }
+  .brand.active h1 { font-size: min(5.7cqw,25px); }
+  .clock { width: auto; margin-top: 0; font-size: clamp(10px,3cqw,13px); gap: 2.4cqw; }
+  .timeline { height: 2px; }
+  .transport-buttons .play { width: 82px; }
+  .transport-buttons .pause { width: 98px; }
+  .transport-buttons button { width: 45%; }
+  .utility { gap: 2.3cqw; }
+  .utility .key { width: 24.5cqw; font-size: min(4.88cqw,21px); height: 37px; }
+  .upper, .lower { grid-template-columns: 1fr; }
+  .layer {
+    --type: min(4.84cqw,21px);
+    --title: min(5.25cqw,23px);
+    --select: min(31cqw,135px);
+    --knob: min(11.15cqw,51px);
+    --pad: 3.14cqw;
+    --end: 1.8cqw;
+    --offset: 3cqw;
+    --division: 56%;
+    height: clamp(124px,33.5cqw,146px);
+    grid-template-rows: 40% 1fr;
+  }
+  .layer .layer-header { padding-bottom: 1px; }
+  .wave { height: min(9.48cqw,42px); padding-left: 1.34cqw; font-size: min(4.8cqw,20px); border-radius: 7px; }
+  .layer .wave .chevron { width: min(3.6cqw,16px); right: 2.82cqw; }
+  .volume { gap: 0; }
+  .volume-title { font-size: min(4.78cqw,20px); gap: 2.2cqw; }
+  .auto-indicator { font-size: min(3.15cqw,13px); }
+  .knob, .lower .knob { font-size: min(3.85cqw,17px); }
+  .range { gap: 1cqw; }
+  .rail { height: 34px; }
+  .dials { margin: 0; padding-bottom: 0; }
+  .drums { --division: 75%; height: 106px; grid-template-rows: 36% 1fr; }
+  .drums .col-line { top: 0; }
+  .drums .knob { gap: 3px; }
+  .drums .dial { width: 38px; }
+  .space {
+    grid-template-columns: 1fr; height: 99px; grid-template-rows: 40% 1fr;
+  }
+  .space .row-line { transform: none; position: absolute; width: 100%; left: 0; top: auto; bottom: 0; }
+  .space .volume { gap: 3cqw; }
+  .space .volume-title { flex-wrap: wrap; max-width: 26cqw; gap: .6cqw; }
+  .effects { font-size: min(4.22cqw,18px); --type: min(4.6cqw,20px); }
+  .filter { grid-column: 1/-1; grid-template-columns: 36% 1fr; padding: 6px 2cqw 0 3cqw; align-items: center;
+    border: var(--stroke) solid var(--purple); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; }
+  .filter h2 { font-size: min(5.15cqw,22px); grid-column: 1/-1; margin: 4px 0; }
+  .filter > span { letter-spacing: 0; }
+  .filter .percent { width: 2.1em; }
+  .fx-sliders { grid-column: 1/-1; padding: 0 2cqw 6px 3cqw; border: var(--stroke) solid var(--purple);
+    border-top: 0; border-radius: 0 0 var(--radius) var(--radius); }
+  .fx-item { grid-template-columns: 36% 1fr; }
+  .fx-item > span { white-space: nowrap; }
+  .fx-item .percent { width: 2.28em; }
+  .fx-sliders .fx-line { display: none; }
+  .octave-wrap, .presets, .automation { height: 151px; }
+  .effects :is(.octaver,.presets) h2 { font-size: min(4.26cqw,18px); }
+  .presets .fx-line { width: 120px; }
+  .automation h2 { font-size: min(4.68cqw,19px); margin: 0; }
+  .presets .key, .automation .key { font-size: min(4.49cqw,19px); }
+  .presets .key { width: 90%; height: 31px; }
+  .automation { margin-left: 5px; }
+  .switches, .random { width: 90%; height: 38px; }
+  .switches { margin-block: auto 10px; }
+  .parts-menu .opener { width: min(11cqw,48px); font-size: min(3.7cqw,16px); }
+  .parts-menu .chevron { width: 2.8cqw; margin-left: .7cqw; }
+  .octave-keys { margin-right: 7cqw; }
+  .octave-keys > .key { width: 45px; height: 45px; }
+  .octave-menu { left: 100%; }
+  .octave-menu .opener { width: 9.4cqw; font-size: 15px; }
+  .octave-menu .popover { left: -48px; }
+}
+@media (max-width: 370px) {
+  .fx-item > span { font-size: .94em; }
+  .clock { gap: 1.5cqw; }
+  .octave-menu .popover { left: -37px; }
+  .popup .popover { font-size: 13px; }
+}
+@media (max-height: 480px) {
+  .transport { position: static; }
+  .popup .popover { max-height: 56svh; overflow: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
